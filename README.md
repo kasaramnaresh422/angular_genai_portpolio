@@ -16,7 +16,7 @@ npm start
 Open http://localhost:4200
 
 ## Admin portal
-The Angular `Portal` section uses an ASP.NET Core Identity API. There is no public registration: only accounts with the `Admin` role can sign in. Admins can create `Admin`, `Manager`, and `User` accounts, but only `Admin` accounts can currently access the portal.
+The Angular `Portal` section uses an ASP.NET Core Identity API. Anyone can register a standard `User` account and sign in; administrator account-management features remain restricted to `Admin` accounts. Admins can create `Admin`, `Manager`, and `User` accounts.
 
 Configure the first administrator with .NET User Secrets from the project root (choose a unique, strong password):
 ```powershell
@@ -34,7 +34,7 @@ npm start
 ```
 The Angular dev server proxies `/api` requests to `http://localhost:5264`. The local SQLite database is created under `server\Portal.Api`; it is not checked in.
 
-Passwords are hashed with ASP.NET Core Identity, must be at least 12 characters with uppercase, lowercase, a number, and a symbol, and failed sign-in attempts are locked out and rate limited. The API uses an HttpOnly authentication cookie and antiforgery tokens. For deployment, use HTTPS, protect bootstrap credentials with a production secret store, and host the UI and API behind a same-origin HTTPS endpoint. The included SQLite setup is for local development.
+Passwords are hashed with ASP.NET Core Identity, must be at least 12 characters with uppercase, lowercase, a number, and a symbol. Sign-in attempts are locked out and rate limited, and public registrations are rate limited. The API uses an HttpOnly authentication cookie and antiforgery tokens. For deployment, use HTTPS, protect bootstrap credentials with a production secret store, and host the UI and API behind a same-origin HTTPS endpoint. The included SQLite setup is for local development.
 
 ## Build for production
 ```bash

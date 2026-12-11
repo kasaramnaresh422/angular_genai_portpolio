@@ -1,4 +1,4 @@
-<div class="site-shell">
+<div class="site-shell" [attr.data-theme]="activeTheme()">
   <header class="topbar">
     <a class="brand" href="#home" (click)="closeMenu()"><span class="brand-mark">KN.</span><span>DEV<span class="brand-dot">/</span>PORTFOLIO</span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -6,6 +6,12 @@
         <button type="button" (click)="scrollTo(item)">{{ item }}</button>
       }
     </nav>
+    <fieldset class="theme-switcher" aria-label="Choose a page color theme">
+      <legend class="visually-hidden">Choose a page color theme</legend>
+      @for (theme of themes; track theme.id) {
+        <button class="theme-swatch" type="button" [class.theme-swatch-active]="activeTheme() === theme.id" [attr.aria-pressed]="activeTheme() === theme.id" [attr.aria-label]="theme.label + ' color theme'" [title]="theme.label" [attr.data-theme-option]="theme.id" (click)="setTheme(theme.id)"></button>
+      }
+    </fieldset>
     <a class="header-cta" [href]="'mailto:' + profile.email">Let's talk <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></a>
     <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
       @if (menuOpen()) { <lucide-icon [img]="X"></lucide-icon> } @else { <lucide-icon [img]="Menu"></lucide-icon> }
@@ -89,7 +95,7 @@
       <div class="section-heading heading-row"><div><p class="eyebrow">03 / SELECTED PROJECTS</p><h2>Projects that turn<br><span class="muted-heading">ideas into impact.</span></h2></div><span class="project-count">04 / PERSONAL + CLIENT WORK</span></div>
       <div class="projects-list">
         @for (project of projects; track project.number) {
-          <article class="project-card" [class]="'project-card ' + project.accent">
+          <article class="project-card" [class]="'project-card ' + project.accent" (pointermove)="handleProjectPointerMove($event)" (pointerleave)="resetProjectTilt($event)">
             <div class="project-number">{{ project.number }}</div>
             <div class="project-art" [attr.aria-label]="'Illustrative project preview: ' + project.title">
               @switch (project.art) {
@@ -120,6 +126,83 @@
       <p class="project-note">Project details and outcomes are summarized from my résumé. Interface previews are illustrative, not production screenshots; client work is described without confidential implementation details.</p>
     </section>
 
+    <section class="content-section crud-section" id="lab">
+      <div class="section-wrap">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow">04 / INTERACTIVE DEMO</p>
+            <h2>CRUD <span class="muted-heading">workspace.</span></h2>
+            <p class="section-subtitle">Create, view, edit, delete, and reorder sample work items. Changes are saved in this browser.</p>
+          </div>
+          <span class="project-count">{{ crudRows().length }} ROWS</span>
+        </div>
+
+        <div class="crud-card">
+          <form class="crud-form" (ngSubmit)="saveCrudRow()">
+            <div class="crud-form-heading">
+              <p class="eyebrow">{{ editingCrudRowId() ? 'EDIT ITEM' : 'NEW ITEM' }}</p>
+              <h3>{{ editingCrudRowId() ? 'Update a work item' : 'Add a work item' }}</h3>
+            </div>
+            <label>
+              Task name
+              <input name="crudTitle" [(ngModel)]="crudTitle" required maxlength="80" placeholder="e.g. Build analytics dashboard">
+            </label>
+            <label>
+              Owner
+              <input name="crudOwner" [(ngModel)]="crudOwner" required maxlength="40" placeholder="e.g. Naresh">
+            </label>
+            <label>
+              Status
+              <select name="crudStatus" [(ngModel)]="crudStatus" required>
+                @for (status of crudStatuses; track status) { <option [value]="status">{{ status }}</option> }
+              </select>
+            </label>
+            <div class="crud-form-actions">
+              <button class="button button-primary" type="submit">{{ editingCrudRowId() ? 'Save changes' : 'Add item' }}</button>
+              @if (editingCrudRowId()) { <button class="crud-secondary-button" type="button" (click)="cancelCrudEdit()">Cancel edit</button> }
+            </div>
+          </form>
+
+          @if (crudTableError()) { <p class="crud-feedback crud-feedback-error" role="alert">{{ crudTableError() }} <button type="button" (click)="restoreCrudSampleRows()">Restore sample rows</button></p> }
+          @if (crudTableMessage()) { <output class="crud-feedback crud-feedback-success">{{ crudTableMessage() }}</output> }
+          <p class="crud-instructions">Drag a row using its handle to reorder. Keyboard users can use the Move up and Move down buttons.</p>
+
+          <div class="crud-table-scroll">
+            <table class="crud-table">
+              <caption class="visually-hidden">Interactive CRUD work items. Drag rows to reorder them.</caption>
+              <thead>
+                <tr><th scope="col">Move</th><th scope="col">Work item</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+              </thead>
+              <tbody>
+                @for (row of crudRows(); track row.id; let rowIndex = $index) {
+                  <tr draggable="true" [class.crud-row-dragging]="draggedCrudRowId() === row.id" (dragstart)="startCrudDrag($event, row.id)" (dragover)="allowCrudDrop($event)" (drop)="dropCrudRow($event, row.id)" (dragend)="draggedCrudRowId.set(null)">
+                    <td><span class="crud-drag-handle" aria-hidden="true">::</span><span class="visually-hidden">Drag {{ row.title }} to reorder</span></td>
+                    <th scope="row">{{ row.title }}</th>
+                    <td>{{ row.owner }}</td>
+                    <td><span class="crud-status" [class.crud-status-progress]="row.status === 'In progress'" [class.crud-status-done]="row.status === 'Done'">{{ row.status }}</span></td>
+                    <td>
+                      @if (pendingDeleteCrudRowId() === row.id) {
+                        <div class="crud-row-confirm"><span>Delete this row?</span><button type="button" (click)="confirmCrudDelete(row.id)">Confirm</button><button type="button" (click)="cancelCrudDelete()">Cancel</button></div>
+                      } @else {
+                        <div class="crud-row-actions">
+                          <button type="button" (click)="moveCrudRow(row.id, -1)" [disabled]="rowIndex === 0" [attr.aria-label]="'Move ' + row.title + ' up'">Move up</button>
+                          <button type="button" (click)="moveCrudRow(row.id, 1)" [disabled]="rowIndex === crudRows().length - 1" [attr.aria-label]="'Move ' + row.title + ' down'">Move down</button>
+                          <button type="button" (click)="editCrudRow(row)" [attr.aria-label]="'Edit ' + row.title">Edit</button>
+                          <button type="button" (click)="requestCrudDelete(row.id)" [attr.aria-label]="'Delete ' + row.title">Delete</button>
+                        </div>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td class="crud-empty" colspan="5">No rows yet. Add a work item above or restore the sample rows.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="content-section experience-section" id="experience">
       <div class="section-wrap experience-grid">
         <div class="section-heading"><p class="eyebrow">04 / EXPERIENCE</p><h2>Where I've<br><span class="muted-heading">made a difference.</span></h2><p class="section-subtitle">Recent independent AI practice and four years of Angular delivery at Tech Mahindra.</p></div>
@@ -136,54 +219,73 @@
     <section class="content-section portal-section" id="portal">
       <div class="section-wrap portal-grid">
         <div class="section-heading portal-intro">
-          <p class="eyebrow">05 / RESTRICTED PORTAL</p>
-          <h2>Admin <span class="muted-heading">access.</span></h2>
-          <p class="section-subtitle">Sign-in is restricted to Admin accounts. Admins can create accounts and assign roles; Manager and User accounts cannot sign in.</p>
-          <div class="portal-security-note"><lucide-icon [img]="Sparkles" [size]="17"></lucide-icon><span>Passwords are securely hashed by ASP.NET Core Identity. No public registration is available.</span></div>
+          <p class="eyebrow">05 / ACCOUNT PORTAL</p>
+          <h2>Account <span class="muted-heading">access.</span></h2>
+          <p class="section-subtitle">Create a standard User account or sign in. Account administration remains restricted to administrators.</p>
+          <div class="portal-security-note"><lucide-icon [img]="Sparkles" [size]="17"></lucide-icon><span>Passwords are securely hashed by ASP.NET Core Identity. Public signups receive the restricted User role.</span></div>
         </div>
 
         <div class="portal-card">
           <div class="portal-card-heading">
-            <div><p class="eyebrow">KNOWFLOW WORKSPACE</p><h3>{{ currentAdmin() ? 'Account administration' : 'Admin sign in' }}</h3></div>
-            <span class="portal-lock">ADMIN ONLY</span>
+            <div><p class="eyebrow">KNOWFLOW WORKSPACE</p><h3>{{ portalTitle() }}</h3></div>
+            <span class="portal-lock">{{ portalBadge() }}</span>
           </div>
 
           @if (portalError()) { <p class="portal-feedback portal-feedback-error" role="alert">{{ portalError() }}</p> }
-          @if (portalMessage()) { <p class="portal-feedback portal-feedback-success" role="status">{{ portalMessage() }}</p> }
+          @if (portalMessage()) { <output class="portal-feedback portal-feedback-success">{{ portalMessage() }}</output> }
 
-          @if (currentAdmin(); as admin) {
+          @if (currentUser(); as user) {
             <div class="portal-admin-bar">
-              <span>Signed in as <strong>{{ admin.username }}</strong></span>
+              <span>Signed in as <strong>{{ user.username }}</strong></span>
               <button class="portal-secondary-button" type="button" (click)="signOut()" [disabled]="portalBusy()">Sign out</button>
             </div>
 
-            <form class="portal-form portal-create-form" (ngSubmit)="createAccount()">
-              <div><p class="portal-form-kicker">CREATE ACCOUNT</p><h4>Add a portal user</h4></div>
-              <label>Username<input name="newUsername" [(ngModel)]="newUsername" required minlength="3" maxlength="64" autocomplete="off" placeholder="Enter a username"></label>
-              <label>Password<input name="newPassword" [(ngModel)]="newPassword" type="password" required minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
-              <label>Role<select name="newRole" [(ngModel)]="newRole" required>@for (role of assignableRoles(); track role) { <option [value]="role">{{ role }}</option> }</select></label>
-              <p class="portal-form-hint">Use 12+ characters with uppercase, lowercase, a number, and a symbol. Only Admin-role accounts can sign in.</p>
-              <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Create account <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
-            </form>
+            @if (user.roles.includes('Admin')) {
+              <form class="portal-form portal-create-form" (ngSubmit)="createAccount()">
+                <div><p class="portal-form-kicker">CREATE ACCOUNT</p><h4>Add a portal user</h4></div>
+                <label>Username<input name="newUsername" [(ngModel)]="newUsername" required minlength="3" maxlength="64" autocomplete="off" placeholder="Enter a username"></label>
+                <label>Password<input name="newPassword" [(ngModel)]="newPassword" type="password" required minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
+                <label>Role<select name="newRole" [(ngModel)]="newRole" required>@for (role of assignableRoles(); track role) { <option [value]="role">{{ role }}</option> }</select></label>
+                <p class="portal-form-hint">Use 12+ characters with uppercase, lowercase, a number, and a symbol. Only Admin-role accounts can manage users.</p>
+                <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Create account <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
+              </form>
 
-            <div class="portal-user-list">
-              <div class="portal-list-heading"><h4>Portal accounts</h4><span>{{ portalUsers().length }} accounts</span></div>
-              @if (portalUsers().length === 0) {
-                <p class="portal-empty">No accounts found.</p>
-              } @else {
-                @for (user of portalUsers(); track user.id) {
-                  <div class="portal-user-row"><span class="portal-user-avatar">{{ user.username.slice(0, 1).toUpperCase() }}</span><strong>{{ user.username }}</strong><div class="portal-role-tags">@for (role of user.roles; track role) { <span [class.portal-role-admin]="role === 'Admin'">{{ role }}</span> }</div></div>
+              <div class="portal-user-list">
+                <div class="portal-list-heading"><h4>Portal accounts</h4><span>{{ portalUsers().length }} accounts</span></div>
+                @if (portalUsers().length === 0) {
+                  <p class="portal-empty">No accounts found.</p>
+                } @else {
+                  @for (account of portalUsers(); track account.id) {
+                    <div class="portal-user-row"><span class="portal-user-avatar">{{ account.username.slice(0, 1).toUpperCase() }}</span><strong>{{ account.username }}</strong><div class="portal-role-tags">@for (role of account.roles; track role) { <span [class.portal-role-admin]="role === 'Admin'">{{ role }}</span> }</div></div>
+                  }
                 }
-              }
-            </div>
+              </div>
+            } @else {
+              <div class="portal-user-home">
+                <h4>Welcome, {{ user.username }}.</h4>
+                <p>Your account has the <strong>User</strong> role. Administrator account-management features are not available to this account.</p>
+              </div>
+            }
           } @else {
-            <p class="portal-callout">Use the bootstrap administrator account configured on the .NET server. Administrators create accounts after signing in.</p>
-            <form class="portal-form" (ngSubmit)="signIn()">
-              <label>Username<input name="loginUsername" [(ngModel)]="loginUsername" required autocomplete="username" placeholder="Admin username"></label>
-              <label>Password<input name="loginPassword" [(ngModel)]="loginPassword" type="password" required autocomplete="current-password" placeholder="Admin password"></label>
-              <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Sign in as admin <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
-            </form>
-            <p class="portal-form-hint">No self-registration: the initial administrator must be configured securely on the server.</p>
+            @if (authMode === 'login') {
+              <p class="portal-callout">Admins: use the administrator account configured on the .NET server. New here? Register a standard User account.</p>
+              <form class="portal-form" (ngSubmit)="signIn()">
+                <label>Username<input name="loginUsername" [(ngModel)]="loginUsername" required autocomplete="username" placeholder="Your username"></label>
+                <label>Password<input name="loginPassword" [(ngModel)]="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+                <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Sign in <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
+              </form>
+              <div class="portal-auth-switch"><span>Don't have an account?</span><button type="button" (click)="chooseAuthMode('register')">Create one</button></div>
+            } @else {
+              <p class="portal-callout">Public registration creates a standard User account. Admin privileges can only be assigned by an administrator.</p>
+              <form class="portal-form" (ngSubmit)="registerAccount()">
+                <label>Username<input name="registerUsername" [(ngModel)]="registerUsername" required minlength="3" maxlength="64" autocomplete="username" placeholder="Choose a username"></label>
+                <label>Password<input name="registerPassword" [(ngModel)]="registerPassword" type="password" required minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
+                <label>Confirm password<input name="registerPasswordConfirm" [(ngModel)]="registerPasswordConfirm" type="password" required minlength="12" autocomplete="new-password" placeholder="Enter your password again"></label>
+                <p class="portal-form-hint">Use at least 12 characters, including uppercase, lowercase, a number, and a symbol.</p>
+                <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Create account <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
+              </form>
+              <div class="portal-auth-switch"><span>Already registered?</span><button type="button" (click)="chooseAuthMode('login')">Sign in</button></div>
+            }
           }
         </div>
       </div>
@@ -197,6 +299,6 @@
   <footer class="footer section-wrap">
     <a class="brand" href="#home"><span class="brand-mark">KN.</span><span>DEV<span class="brand-dot">/</span>PORTFOLIO</span></a>
     <p>Designed & built with Angular · © {{ year }} {{ profile.name }}</p>
-    <div class="social-links"><a [href]="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><lucide-icon [img]="Github"></lucide-icon></a><a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><lucide-icon [img]="Linkedin"></lucide-icon></a><a [href]="profile.phoneLink" aria-label="Phone"><lucide-icon [img]="Phone"></lucide-icon></a><a [href]="'mailto:' + profile.email" aria-label="Email"><lucide-icon [img]="Mail"></lucide-icon></a></div>
+    <div class="social-links"><a [href]="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><span class="social-brand-mark">GH</span></a><a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="social-brand-mark">in</span></a><a [href]="profile.phoneLink" aria-label="Phone"><lucide-icon [img]="Phone"></lucide-icon></a><a [href]="'mailto:' + profile.email" aria-label="Email"><lucide-icon [img]="Mail"></lucide-icon></a></div>
   </footer>
 </div>

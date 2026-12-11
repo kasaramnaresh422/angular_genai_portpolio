@@ -14,6 +14,11 @@ export interface NewPortalUser {
   role: string;
 }
 
+export interface NewPortalRegistration {
+  username: string;
+  password: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PortalAuthService {
   constructor(private readonly http: HttpClient) {}
@@ -30,11 +35,19 @@ export class PortalAuthService {
     );
   }
 
+  registerAccount(registration: NewPortalRegistration): Observable<PortalUser> {
+    return this.http.post<PortalUser>(
+      '/api/auth/register',
+      registration,
+      { withCredentials: true }
+    );
+  }
+
   signOut(): Observable<void> {
     return this.http.post<void>('/api/auth/logout', {}, { withCredentials: true });
   }
 
-  currentAdmin(): Observable<PortalUser> {
+  currentUser(): Observable<PortalUser> {
     return this.http.get<PortalUser>('/api/auth/me', { withCredentials: true });
   }
 

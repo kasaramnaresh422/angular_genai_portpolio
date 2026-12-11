@@ -75,6 +75,15 @@ builder.Services.AddRateLimiter(options =>
                 Window = TimeSpan.FromMinutes(1),
                 QueueLimit = 0
             }));
+    options.AddPolicy("registration", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromHours(1),
+                QueueLimit = 0
+            }));
 });
 
 var app = builder.Build();
@@ -93,6 +102,45 @@ app.MapGet("/api/auth/csrf", (IAntiforgery antiforgery, HttpContext context) =>
     antiforgery.GetAndStoreTokens(context);
     return Results.NoContent();
 });
+
+app.MapPost("/api/auth/register", async (
+    RegisterRequest request,
+    HttpContext context,
+    IAntiforgery antiforgery,
+    UserManager<IdentityUser> userManager) =>
+{
+    var csrfError = await ValidateAntiforgeryAsync(antiforgery, context);
+    if (csrfError is not null)
+    {
+        return csrfError;
+    }
+
+    var username = request.Username?.Trim();
+    if (string.IsNullOrWhiteSpace(username) || username.Length is < 3 or > 64 || string.IsNullOrEmpty(request.Password))
+    {
+        return Results.BadRequest(new { message = "Enter a username between 3 and 64 characters and a password." });
+    }
+
+    var user = new IdentityUser { UserName = username };
+    var createResult = await userManager.CreateAsync(user, request.Password);
+    if (!createResult.Succeeded)
+    {
+        var errors = createResult.Errors
+            .GroupBy(error => error.Code)
+            .ToDictionary(group => group.Key, group => group.Select(error => error.Description).ToArray());
+        return Results.ValidationProblem(errors);
+    }
+
+    var roleResult = await userManager.AddToRoleAsync(user, PortalRoles.User);
+    if (!roleResult.Succeeded)
+    {
+        await userManager.DeleteAsync(user);
+        return Results.Problem("The account could not be assigned its role.", statusCode: StatusCodes.Status500InternalServerError);
+    }
+
+    return Results.Ok(await ToPortalUserAsync(user, userManager));
+})
+.RequireRateLimiting("registration");
 
 app.MapPost("/api/auth/login", async (
     LoginRequest request,
@@ -125,7 +173,9 @@ app.MapPost("/api/auth/login", async (
     }
 
     var user = await userManager.FindByNameAsync(username);
-    if (user is null || !await userManager.IsInRoleAsync(user, PortalRoles.Admin))
+    if (user is null ||
+        (!await userManager.IsInRoleAsync(user, PortalRoles.Admin) &&
+         !await userManager.IsInRoleAsync(user, PortalRoles.User)))
     {
         await signInManager.SignOutAsync();
         return Results.Unauthorized();
@@ -149,14 +199,20 @@ app.MapPost("/api/auth/logout", async (
     await signInManager.SignOutAsync();
     return Results.NoContent();
 })
-.RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute { Roles = PortalRoles.Admin });
+.RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute
+{
+    Roles = $"{PortalRoles.Admin},{PortalRoles.User}"
+});
 
 app.MapGet("/api/auth/me", async (UserManager<IdentityUser> userManager, HttpContext context) =>
 {
     var user = await userManager.GetUserAsync(context.User);
     return user is null ? Results.Unauthorized() : Results.Ok(await ToPortalUserAsync(user, userManager));
 })
-.RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute { Roles = PortalRoles.Admin });
+.RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute
+{
+    Roles = $"{PortalRoles.Admin},{PortalRoles.User}"
+});
 
 var adminApi = app.MapGroup("/api/admin")
     .RequireAuthorization(new Microsoft.AspNetCore.Authorization.AuthorizeAttribute { Roles = PortalRoles.Admin });
