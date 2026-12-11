@@ -1,0 +1,1 @@
+# angular_genai_portpolio
