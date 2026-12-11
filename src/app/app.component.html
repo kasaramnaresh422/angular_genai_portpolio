@@ -1,0 +1,202 @@
+<div class="site-shell">
+  <header class="topbar">
+    <a class="brand" href="#home" (click)="closeMenu()"><span class="brand-mark">KN.</span><span>DEV<span class="brand-dot">/</span>PORTFOLIO</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      @for (item of navItems; track item) {
+        <button type="button" (click)="scrollTo(item)">{{ item }}</button>
+      }
+    </nav>
+    <a class="header-cta" [href]="'mailto:' + profile.email">Let's talk <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></a>
+    <button class="menu-toggle" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+      @if (menuOpen()) { <lucide-icon [img]="X"></lucide-icon> } @else { <lucide-icon [img]="Menu"></lucide-icon> }
+    </button>
+  </header>
+
+  @if (menuOpen()) {
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      @for (item of navItems; track item) { <button type="button" (click)="scrollTo(item)">{{ item }}</button> }
+      <a [href]="'mailto:' + profile.email">Let's talk <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></a>
+    </nav>
+  }
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="availability"><span class="pulse"></span> AVAILABLE TO JOIN IMMEDIATELY <span class="availability-line"></span></div>
+        <p class="eyebrow">HELLO, I'M {{ profile.name }}</p>
+        <h1>Building digital<br><span class="gradient-text">experiences</span><br>that make an impact.</h1>
+        <p class="hero-lede">I'm an <strong>Angular Developer with 4+ years of experience</strong> building responsive, high-performance applications for financial services and analytics. I'm extending that experience with <strong>C#, .NET and GenAI</strong>.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" (click)="scrollTo('projects')">Explore my work <lucide-icon [img]="ArrowUpRight" [size]="17"></lucide-icon></button>
+          <a class="button button-ghost" [href]="profile.resumePath" download><lucide-icon [img]="Download" [size]="17"></lucide-icon> Download résumé</a>
+        </div>
+        <div class="hero-meta"><a [href]="profile.phoneLink"><lucide-icon [img]="Phone" [size]="15"></lucide-icon> {{ profile.phone }}</a><span class="meta-divider"></span><span>4+ years Angular experience</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Decorative code illustration">
+        <div class="visual-glow"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="code-window">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.ts</span><span class="window-lock">TS</span></div>
+          <div class="code-body">
+            <div><span class="ln">01</span><span class="code-purple">const</span> developer = &#123;</div>
+            <div><span class="ln">02</span>&nbsp; name: <span class="code-green">'{{ profile.name }}'</span>,</div>
+            <div><span class="ln">03</span>&nbsp; focus: [</div>
+            <div><span class="ln">04</span>&nbsp;&nbsp; <span class="code-green">'Angular'</span>,</div>
+            <div><span class="ln">05</span>&nbsp;&nbsp; <span class="code-green">'TypeScript'</span>,</div>
+            <div><span class="ln">06</span>&nbsp;&nbsp; <span class="code-green">'GenAI'</span></div>
+            <div><span class="ln">07</span>&nbsp; ],</div>
+            <div><span class="ln">08</span>&nbsp; mindset: <span class="code-green">'Always learning'</span>,</div>
+            <div><span class="ln">09</span>&nbsp; build: <span class="code-yellow">() =&gt;</span> <span class="code-blue">'Something great'</span></div>
+            <div><span class="ln">10</span>&#125;;<span class="cursor"></span></div>
+          </div>
+          <div class="window-footer"><span><span class="status-dot"></span> Ready to build</span><span>UTF-8&nbsp;&nbsp; TypeScript</span></div>
+        </div>
+        <div class="floating-chip chip-angular"><span class="chip-icon">A</span> Angular</div>
+        <div class="floating-chip chip-ai"><lucide-icon [img]="Sparkles" [size]="16"></lucide-icon> GenAI explorer</div>
+      </div>
+      <button class="scroll-hint" type="button" (click)="scrollTo('about')"><span>SCROLL TO EXPLORE</span><lucide-icon [img]="ChevronDown" [size]="15"></lucide-icon></button>
+    </section>
+
+    <section class="intro-strip">
+      <div class="section-wrap strip-inner"><span>WHAT I BRING</span><p>Thoughtful UI engineering <b>✳</b> Scalable architecture <b>✳</b> Continuous learning <b>✳</b> AI-powered experiences</p></div>
+    </section>
+
+    <section class="content-section section-wrap" id="about">
+      <div class="section-heading"><p class="eyebrow">01 / ABOUT ME</p><h2>Engineering with<br><span class="muted-heading">curiosity & purpose.</span></h2></div>
+      <div class="about-grid">
+      <div class="about-main"><p class="large-copy">Angular Developer with 4+ years building scalable, responsive applications across financial services and analytics.</p><p class="body-copy">I work with Angular, TypeScript, RxJS, Signals, REST APIs and reusable components. My work includes a 20% faster application load time, nearly 30% fewer unnecessary component re-renders, and 25% better development efficiency through shared UI components.</p><p class="body-copy">I'm currently building independent Angular + C#/.NET practice projects involving LLM APIs, streaming responses, RAG, embeddings, vector search and AI agents.</p></div>
+        <div class="about-stats">
+          <div class="stat-card"><strong>4<span>+</span></strong><span>Years with Angular</span></div>
+        <div class="stat-card"><strong>03</strong><span>Client engagements</span></div>
+        <div class="stat-card stat-wide"><strong>20<span>%</span></strong><span>Faster application load time · Bravo Award</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section skills-section" id="skills">
+      <div class="section-wrap">
+        <div class="section-heading"><p class="eyebrow">02 / TOOLKIT</p><h2>Skills & <span class="muted-heading">technologies.</span></h2><p class="section-subtitle">Frontend engineering, API integration, testing and emerging AI application patterns.</p></div>
+        <div class="skills-grid">
+          @for (skill of skills; track skill.name) {
+            <article class="skill-card"><div class="skill-icon"><lucide-icon [img]="skill.icon" [size]="22"></lucide-icon></div><h3>{{ skill.name }}</h3><p>{{ skill.detail }}</p><span class="card-arrow"><lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></span></article>
+          }
+        </div>
+        <div class="tech-cloud"><span>ALSO FAMILIAR WITH</span><div><b>NgRx basics</b><b>Jasmine / Karma</b><b>Angular Material</b><b>Git / Bitbucket</b><b>CI/CD</b><b>AWS</b><b>Kubernetes basics</b><b>Figma / Postman</b><b>Power Apps</b><b>React basics</b></div></div>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="projects">
+      <div class="section-heading heading-row"><div><p class="eyebrow">03 / SELECTED PROJECTS</p><h2>Projects that turn<br><span class="muted-heading">ideas into impact.</span></h2></div><span class="project-count">04 / PERSONAL + CLIENT WORK</span></div>
+      <div class="projects-list">
+        @for (project of projects; track project.number) {
+          <article class="project-card" [class]="'project-card ' + project.accent">
+            <div class="project-number">{{ project.number }}</div>
+            <div class="project-art" [attr.aria-label]="'Illustrative project preview: ' + project.title">
+              @switch (project.art) {
+                @case ('assistant') {
+                  <div class="mock-chat">
+                    <div class="chat-head"><span class="chat-avatar"><lucide-icon [img]="Sparkles" [size]="18"></lucide-icon></span><div><b>AI Assistant</b><small>RAG practice project · streaming</small></div><span class="chat-online"></span></div>
+                    <div class="chat-bubble bubble-user">How does RAG ground an answer?</div>
+                    <div class="chat-bubble bubble-ai">Relevant document passages are retrieved and added as context for the LLM response.</div>
+                    <div class="citation-label">SOURCE · RETRIEVED DOCUMENT PASSAGES</div>
+                    <div class="chat-input">Ask a follow-up... <span>↑</span></div>
+                  </div>
+                }
+                @case ('analytics') {
+                  <div class="mock-dashboard"><div class="mock-sidebar"><i></i><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-top"></div><div class="mock-stats"><i></i><i></i><i></i></div><div class="mock-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="mock-table"><i></i><i></i><i></i></div></div></div>
+                }
+                @case ('scheme') {
+                  <div class="mock-policy"><div class="policy-head"><span>SCHEME PORTAL</span><b>•••</b></div><div class="policy-id">MEMBER <strong>Scheme overview</strong></div><div class="policy-status">● ACTIVE ENROLLMENTS</div><div class="policy-line"></div><div class="policy-data"><span>PMJJBY</span><b>Enrolled</b><span>PMSBY · AABY</span><b>Scheme options</b></div><div class="policy-button">View scheme details&nbsp; ↗</div></div>
+                }
+                @case ('annuity') {
+                  <div class="mock-policy"><div class="policy-head"><span>ANNUITY OVERVIEW</span><b>•••</b></div><div class="policy-id">PLAN <strong>Jeevan Akshay-VII</strong></div><div class="policy-status">● ACTIVE PLAN</div><div class="policy-line"></div><div class="policy-data"><span>ANNUITY OPTION</span><b>Joint survivor</b><span>ALSO SUPPORTED</span><b>Life-only · ROP</b></div><div class="policy-button">View plan details&nbsp; ↗</div></div>
+                }
+              }
+            </div>
+            <div class="project-info"><p class="project-category">{{ project.category }}</p><h3>{{ project.title }}</h3><p>{{ project.description }}</p><ul class="project-features">@for (feature of project.features; track feature) { <li>{{ feature }}</li> }</ul><div class="project-tags">@for (tag of project.stack; track tag) { <span>{{ tag }}</span> }</div><div class="project-links"><span>{{ project.period }}</span><span class="concept-label">{{ project.context }}</span></div></div>
+          </article>
+        }
+      </div>
+      <p class="project-note">Project details and outcomes are summarized from my résumé. Interface previews are illustrative, not production screenshots; client work is described without confidential implementation details.</p>
+    </section>
+
+    <section class="content-section experience-section" id="experience">
+      <div class="section-wrap experience-grid">
+        <div class="section-heading"><p class="eyebrow">04 / EXPERIENCE</p><h2>Where I've<br><span class="muted-heading">made a difference.</span></h2><p class="section-subtitle">Recent independent AI practice and four years of Angular delivery at Tech Mahindra.</p></div>
+        <div class="timeline">
+          @for (job of experience; track job.company) {
+            <article class="timeline-item"><div class="timeline-icon"><lucide-icon [img]="job.icon" [size]="18"></lucide-icon></div><div><p class="timeline-period">{{ job.period }}</p><h3>{{ job.role }}</h3><h4>{{ job.company }}</h4><p>{{ job.description }}</p><ul class="project-features timeline-highlights">@for (responsibility of job.responsibilities; track responsibility) { <li>{{ responsibility }}</li> }</ul></div></article>
+          }
+          <article class="timeline-item learning-item"><div class="timeline-icon"><lucide-icon [img]="Sparkles" [size]="18"></lucide-icon></div><div><p class="timeline-period">CERTIFICATE</p><h3>AI White Belt</h3><h4>Tech Mahindra</h4></div></article>
+          <article class="timeline-item learning-item"><div class="timeline-icon"><lucide-icon [img]="GraduationCap" [size]="18"></lucide-icon></div><div><p class="timeline-period">EDUCATION</p><h3>B.Tech / B.E.</h3><h4>Electronics &amp; Communication Engineering</h4></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section portal-section" id="portal">
+      <div class="section-wrap portal-grid">
+        <div class="section-heading portal-intro">
+          <p class="eyebrow">05 / RESTRICTED PORTAL</p>
+          <h2>Admin <span class="muted-heading">access.</span></h2>
+          <p class="section-subtitle">Sign-in is restricted to Admin accounts. Admins can create accounts and assign roles; Manager and User accounts cannot sign in.</p>
+          <div class="portal-security-note"><lucide-icon [img]="Sparkles" [size]="17"></lucide-icon><span>Passwords are securely hashed by ASP.NET Core Identity. No public registration is available.</span></div>
+        </div>
+
+        <div class="portal-card">
+          <div class="portal-card-heading">
+            <div><p class="eyebrow">KNOWFLOW WORKSPACE</p><h3>{{ currentAdmin() ? 'Account administration' : 'Admin sign in' }}</h3></div>
+            <span class="portal-lock">ADMIN ONLY</span>
+          </div>
+
+          @if (portalError()) { <p class="portal-feedback portal-feedback-error" role="alert">{{ portalError() }}</p> }
+          @if (portalMessage()) { <p class="portal-feedback portal-feedback-success" role="status">{{ portalMessage() }}</p> }
+
+          @if (currentAdmin(); as admin) {
+            <div class="portal-admin-bar">
+              <span>Signed in as <strong>{{ admin.username }}</strong></span>
+              <button class="portal-secondary-button" type="button" (click)="signOut()" [disabled]="portalBusy()">Sign out</button>
+            </div>
+
+            <form class="portal-form portal-create-form" (ngSubmit)="createAccount()">
+              <div><p class="portal-form-kicker">CREATE ACCOUNT</p><h4>Add a portal user</h4></div>
+              <label>Username<input name="newUsername" [(ngModel)]="newUsername" required minlength="3" maxlength="64" autocomplete="off" placeholder="Enter a username"></label>
+              <label>Password<input name="newPassword" [(ngModel)]="newPassword" type="password" required minlength="12" autocomplete="new-password" placeholder="At least 12 characters"></label>
+              <label>Role<select name="newRole" [(ngModel)]="newRole" required>@for (role of assignableRoles(); track role) { <option [value]="role">{{ role }}</option> }</select></label>
+              <p class="portal-form-hint">Use 12+ characters with uppercase, lowercase, a number, and a symbol. Only Admin-role accounts can sign in.</p>
+              <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Create account <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
+            </form>
+
+            <div class="portal-user-list">
+              <div class="portal-list-heading"><h4>Portal accounts</h4><span>{{ portalUsers().length }} accounts</span></div>
+              @if (portalUsers().length === 0) {
+                <p class="portal-empty">No accounts found.</p>
+              } @else {
+                @for (user of portalUsers(); track user.id) {
+                  <div class="portal-user-row"><span class="portal-user-avatar">{{ user.username.slice(0, 1).toUpperCase() }}</span><strong>{{ user.username }}</strong><div class="portal-role-tags">@for (role of user.roles; track role) { <span [class.portal-role-admin]="role === 'Admin'">{{ role }}</span> }</div></div>
+                }
+              }
+            </div>
+          } @else {
+            <p class="portal-callout">Use the bootstrap administrator account configured on the .NET server. Administrators create accounts after signing in.</p>
+            <form class="portal-form" (ngSubmit)="signIn()">
+              <label>Username<input name="loginUsername" [(ngModel)]="loginUsername" required autocomplete="username" placeholder="Admin username"></label>
+              <label>Password<input name="loginPassword" [(ngModel)]="loginPassword" type="password" required autocomplete="current-password" placeholder="Admin password"></label>
+              <button class="button button-primary portal-submit" type="submit" [disabled]="portalBusy()">Sign in as admin <lucide-icon [img]="ArrowUpRight" [size]="16"></lucide-icon></button>
+            </form>
+            <p class="portal-form-hint">No self-registration: the initial administrator must be configured securely on the server.</p>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section section-wrap" id="contact">
+      <div class="cta-card"><div class="cta-orb"></div><p class="eyebrow">06 / LET'S CONNECT</p><h2>Have a project or<br>opportunity in mind?</h2><p class="cta-copy">I'm available to join immediately and open to Angular Developer opportunities.</p><a class="button button-primary" [href]="'mailto:' + profile.email">Say hello <lucide-icon [img]="ArrowUpRight" [size]="17"></lucide-icon></a><div class="cta-decoration">LET'S BUILD SOMETHING GREAT&nbsp; ✳ &nbsp;LET'S BUILD SOMETHING GREAT&nbsp; ✳</div></div>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand" href="#home"><span class="brand-mark">KN.</span><span>DEV<span class="brand-dot">/</span>PORTFOLIO</span></a>
+    <p>Designed & built with Angular · © {{ year }} {{ profile.name }}</p>
+    <div class="social-links"><a [href]="profile.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><lucide-icon [img]="Github"></lucide-icon></a><a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><lucide-icon [img]="Linkedin"></lucide-icon></a><a [href]="profile.phoneLink" aria-label="Phone"><lucide-icon [img]="Phone"></lucide-icon></a><a [href]="'mailto:' + profile.email" aria-label="Email"><lucide-icon [img]="Mail"></lucide-icon></a></div>
+  </footer>
+</div>

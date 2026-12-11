@@ -1,0 +1,13 @@
+/node_modules/
+/dist/
+/.angular/
+/coverage/
+*.log
+.env
+.env.*
+!.env.example
+server/**/bin/
+server/**/obj/
+server/**/portal-auth.db
+server/**/portal-auth.db-shm
+server/**/portal-auth.db-wal
