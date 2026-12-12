@@ -6,7 +6,7 @@
 .portal-auth-switch{display:flex;align-items:center;gap:6px;margin-top:18px;color:var(--muted);font-size:10px}.portal-auth-switch button{padding:0;border:0;background:none;color:var(--cyan);font:600 10px 'DM Sans',sans-serif;cursor:pointer}.portal-auth-switch button:hover{text-decoration:underline}.portal-user-home{padding-top:21px}.portal-user-home h4{margin:0 0 9px;font:600 17px 'Space Grotesk',sans-serif}.portal-user-home p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}.portal-user-home strong{color:var(--text)}.site-shell .portal-feedback{display:block}.social-brand-mark{display:grid;place-items:center;width:17px;height:17px;font:700 12px Arial,sans-serif;letter-spacing:-.7px}.social-links a:nth-child(2) .social-brand-mark{font-size:15px;letter-spacing:-1px}
 
 .site-shell{--accent:#1769c2;--accent-secondary:#168cac;--orb-one:#b9d5fa;--orb-two:#c4e7ef;position:relative;z-index:0;isolation:isolate;background:transparent}
-.site-shell::before{position:fixed;z-index:-1;inset:-12%;content:"";pointer-events:none;background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--orb-one) 25%,transparent),transparent 38%),radial-gradient(ellipse at 82% 28%,color-mix(in srgb,var(--orb-two) 22%,transparent),transparent 36%),radial-gradient(ellipse at 52% 82%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 42%);background-size:170% 170%;background-position:0% 50%;animation:ambient-drift 38s ease-in-out infinite alternate,gradient-flow 32s ease-in-out infinite alternate}
+.site-shell::before{display:none}
 .site-shell[data-theme="signature"]{--bg:#f8f8f5;--panel:#f0f0ee;--card:#fff;--text:#17191c;--muted:#5e646c;--line:#17191c1c;--cyan:#164fe8;--accent:#164fe8;--accent-secondary:#536fff;--orb-one:#d5ddf6;--orb-two:#e1e9f0}
 .site-shell[data-theme="arctic"]{--bg:#f5f9fc;--panel:#eaf1f6;--card:#fff;--text:#17212a;--muted:#56616d;--line:#17212a20;--cyan:#075fbd;--accent:#075fbd;--accent-secondary:#318bc5;--orb-one:#c6def2;--orb-two:#d7e5f1}
 .site-shell[data-theme="royal"]{--bg:#f7f8fc;--panel:#eceff6;--card:#fff;--text:#171b2a;--muted:#5d6475;--line:#171b2a20;--cyan:#344fce;--accent:#344fce;--accent-secondary:#6377e8;--orb-one:#d2d8fa;--orb-two:#e2e8f4}
@@ -76,8 +76,8 @@ html body{transition:background-color .3s ease,color .3s ease}
 .site-shell .project-card .project-features li{color:var(--muted)}
 .timeline{border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
 .timeline-icon{border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:#fff;color:var(--accent)}
-.site-shell .cta-card{border-color:color-mix(in srgb,var(--accent) 30%,transparent);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 65%),#fff;background-size:160% 160%;animation:gradient-flow 28s ease-in-out infinite alternate;transition:border-color .3s ease,box-shadow .3s ease}
-.site-shell .cta-card:hover{border-color:color-mix(in srgb,var(--accent) 48%,transparent);box-shadow:0 20px 55px #233c5c12}
+.site-shell .cta-card{border-color:var(--line);background:#fff;transition:border-color .3s ease,box-shadow .3s ease}
+.site-shell .cta-card:hover{border-color:color-mix(in srgb,var(--text) 20%,transparent);box-shadow:0 20px 55px #233c5c12}
 .cta-decoration{background:#f0f3f7;color:#48596f}
 .footer{border-color:var(--line)}
 .footer>p{color:var(--muted)}
