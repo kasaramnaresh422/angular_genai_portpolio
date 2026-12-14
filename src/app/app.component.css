@@ -2,3 +2,72 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:70px}.hero-copy{max-width:650px}.hero-visual{height:380px}.scroll-hint{bottom:5px}.about-grid,.experience-grid{gap:45px}.project-card{grid-template-columns:30px .9fr 1.1fr;gap:14px}.project-art{min-height:190px;padding:12px}.project-info h3{font-size:20px}.desktop-nav{gap:16px}}
 @media(max-width:650px){.section-wrap{width:calc(100% - 40px)}.topbar{width:calc(100% - 40px);height:70px}.desktop-nav,.header-cta{display:none}.menu-toggle{display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;width:38px;height:38px}.mobile-nav{display:flex;position:absolute;z-index:20;top:70px;left:0;right:0;padding:18px 24px 22px;background:var(--panel);border-bottom:1px solid var(--line);flex-direction:column;gap:18px}.mobile-nav button{text-align:left;font-size:14px}.mobile-nav a{display:flex;align-items:center;gap:6px;color:var(--cyan);font-size:13px;text-decoration:none}.hero{padding-block:55px 80px;min-height:unset}.availability{font-size:8px;margin-bottom:25px}.hero h1{font-size:clamp(42px,12vw,60px);letter-spacing:-2.8px}.hero-lede{font-size:13px}.hero-visual{height:330px;margin-top:10px}.code-window{width:88%}.code-body{font-size:10px;padding:16px 12px}.orbit-one{width:320px}.orbit-two{width:290px}.chip-angular{right:-3px;top:40px}.chip-ai{left:-3px;bottom:35px}.hero-meta{font-size:9px;flex-wrap:wrap}.scroll-hint{display:none}.strip-inner{display:block;padding-block:18px}.strip-inner p{margin-top:10px;gap:8px;font-size:10px}.content-section{padding-block:75px}.section-heading{margin-bottom:32px}.section-heading h2{font-size:39px;letter-spacing:-2px}.about-grid,.experience-grid{grid-template-columns:1fr;gap:25px}.large-copy{font-size:20px}.body-copy{font-size:12px}.about-stats{max-width:430px}.skills-grid{grid-template-columns:1fr 1fr;gap:9px}.skill-card{padding:16px;min-height:145px}.skill-card h3{font-size:14px}.skill-card p{font-size:10px}.tech-cloud{display:block}.tech-cloud div{margin-top:13px}.heading-row{display:block}.project-count{display:block;margin-top:17px}.project-card{grid-template-columns:24px 1fr;gap:10px;padding:15px}.project-number{grid-row:1 / span 2}.project-art{grid-column:2;min-height:180px}.project-info{grid-column:2;padding:8px 0 3px}.project-info h3{font-size:21px}.project-info>p:not(.project-category){font-size:11px}.experience-grid .section-heading{margin-bottom:20px}.timeline{margin-left:10px;padding-left:25px}.timeline-icon{left:-45px}.cta-section{padding-block:0 65px}.cta-card{padding:62px 18px 72px}.cta-card h2{font-size:39px;letter-spacing:-2px}.footer{flex-wrap:wrap;gap:16px}.footer>p{order:3;width:100%;margin:0}.footer .brand{font-size:10px}}
 @media(max-width:380px){.skills-grid{grid-template-columns:1fr}.hero-actions .button{width:100%}.hero-visual{height:290px}.code-body{font-size:9px}}
+
+.portrait-card{
+  position:relative;
+  width:min(280px,72%);
+  height:330px;
+  border:1px solid #6973a2;
+  border-radius:18px;
+  background:#dfe5f7;
+  box-shadow:0 30px 90px #0008;
+  overflow:hidden;
+  transform:rotate(1deg);
+  z-index:2;
+}
+.portrait-photo{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 18%;
+}
+.portrait-caption{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 13px;
+  border:1px solid #ffffff55;
+  border-radius:9px;
+  background:#11172ad9;
+  color:#edf1ff;
+  backdrop-filter:blur(12px);
+  font-size:11px;
+  font-weight:700;
+}
+.portrait-caption .status-dot{
+  flex:0 0 auto;
+  background:#4ade80;
+  box-shadow:0 0 0 4px #4ade8020;
+}
+.certificate-item>div:last-child{min-width:0;max-width:520px}
+.certificate-link{
+  display:block;
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  overflow:hidden;
+  text-decoration:none;
+  transition:.25s;
+}
+.certificate-link:hover{transform:translateY(-3px);border-color:#8b5cf680}
+.certificate-link img{width:100%;height:auto;display:block}
+.certificate-link span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:9px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:10px;
+  font-weight:700;
+}
+@media(max-width:650px){
+  .portrait-card{width:min(270px,72%);height:310px}
+}

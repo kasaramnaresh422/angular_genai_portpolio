@@ -88,6 +88,8 @@ export class AppComponent implements OnInit {
   readonly profile = {
     name: 'Kasaram Naresh',
     role: 'Angular Developer',
+    photoPath: 'assets/naresh.jpg',
+    certificatePath: 'assets/AI_White_Belt_certificate.png',
     email: 'kasaramnaresh2212@gmail.com',
     phone: '+91 9972954316',
     phoneLink: 'tel:+919972954316',

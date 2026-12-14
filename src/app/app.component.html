@@ -36,26 +36,14 @@
           <button class="button button-primary" type="button" (click)="scrollTo('projects')">Explore my work <lucide-icon [img]="ArrowUpRight" [size]="17"></lucide-icon></button>
           <a class="button button-ghost" [href]="profile.resumePath" download><lucide-icon [img]="Download" [size]="17"></lucide-icon> Download résumé</a>
         </div>
-        <div class="hero-meta"><a [href]="profile.phoneLink"><lucide-icon [img]="Phone" [size]="15"></lucide-icon> {{ profile.phone }}</a><span class="meta-divider"></span><span>4+ years Angular experience</span></div>
+        <div class="hero-meta"><a [href]="profile.phoneLink"><lucide-icon [img]="Phone" [size]="15"></lucide-icon> {{ profile.phone }}</a><span class="meta-divider"></span><a [href]="'mailto:' + profile.email"><lucide-icon [img]="Mail" [size]="15"></lucide-icon> {{ profile.email }}</a></div>
       </div>
-      <div class="hero-visual" aria-label="Decorative code illustration">
+      <div class="hero-visual" aria-label="Portrait of Kasaram Naresh">
         <div class="visual-glow"></div>
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="code-window">
-          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.ts</span><span class="window-lock">TS</span></div>
-          <div class="code-body">
-            <div><span class="ln">01</span><span class="code-purple">const</span> developer = &#123;</div>
-            <div><span class="ln">02</span>&nbsp; name: <span class="code-green">'{{ profile.name }}'</span>,</div>
-            <div><span class="ln">03</span>&nbsp; focus: [</div>
-            <div><span class="ln">04</span>&nbsp;&nbsp; <span class="code-green">'Angular'</span>,</div>
-            <div><span class="ln">05</span>&nbsp;&nbsp; <span class="code-green">'TypeScript'</span>,</div>
-            <div><span class="ln">06</span>&nbsp;&nbsp; <span class="code-green">'GenAI'</span></div>
-            <div><span class="ln">07</span>&nbsp; ],</div>
-            <div><span class="ln">08</span>&nbsp; mindset: <span class="code-green">'Always learning'</span>,</div>
-            <div><span class="ln">09</span>&nbsp; build: <span class="code-yellow">() =&gt;</span> <span class="code-blue">'Something great'</span></div>
-            <div><span class="ln">10</span>&#125;;<span class="cursor"></span></div>
-          </div>
-          <div class="window-footer"><span><span class="status-dot"></span> Ready to build</span><span>UTF-8&nbsp;&nbsp; TypeScript</span></div>
+        <div class="portrait-card">
+          <img [src]="profile.photoPath" [alt]="profile.name" class="portrait-photo">
+          <div class="portrait-caption"><span class="status-dot"></span><span>{{ profile.role }}</span></div>
         </div>
         <div class="floating-chip chip-angular"><span class="chip-icon">A</span> Angular</div>
         <div class="floating-chip chip-ai"><lucide-icon [img]="Sparkles" [size]="16"></lucide-icon> GenAI explorer</div>
@@ -210,7 +198,7 @@
           @for (job of experience; track job.company) {
             <article class="timeline-item"><div class="timeline-icon"><lucide-icon [img]="job.icon" [size]="18"></lucide-icon></div><div><p class="timeline-period">{{ job.period }}</p><h3>{{ job.role }}</h3><h4>{{ job.company }}</h4><p>{{ job.description }}</p><ul class="project-features timeline-highlights">@for (responsibility of job.responsibilities; track responsibility) { <li>{{ responsibility }}</li> }</ul></div></article>
           }
-          <article class="timeline-item learning-item"><div class="timeline-icon"><lucide-icon [img]="Sparkles" [size]="18"></lucide-icon></div><div><p class="timeline-period">CERTIFICATE</p><h3>AI White Belt</h3><h4>Tech Mahindra</h4></div></article>
+          <article class="timeline-item learning-item certificate-item"><div class="timeline-icon"><lucide-icon [img]="Sparkles" [size]="18"></lucide-icon></div><div><p class="timeline-period">CERTIFICATE</p><h3>AI White Belt</h3><h4>Tech Mahindra</h4><a class="certificate-link" [href]="profile.certificatePath" target="_blank" rel="noopener" aria-label="Open AI White Belt certificate"><img [src]="profile.certificatePath" alt="AI White Belt certificate from Tech Mahindra"><span>View certificate <lucide-icon [img]="ArrowUpRight" [size]="14"></lucide-icon></span></a></div></article>
           <article class="timeline-item learning-item"><div class="timeline-icon"><lucide-icon [img]="GraduationCap" [size]="18"></lucide-icon></div><div><p class="timeline-period">EDUCATION</p><h3>B.Tech / B.E.</h3><h4>Electronics &amp; Communication Engineering</h4></div></article>
         </div>
       </div>
