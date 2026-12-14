@@ -57,15 +57,15 @@ The current résumé download is `public/assets/Naresh_Kasaram_Resume.pdf`.
 
 Project descriptions are based on the supplied résumé. The AI Assistant with RAG is an in-progress practice project; the card visuals are illustrative previews, not production screenshots. Keep client work descriptions accurate and do not upload confidential employer code, screenshots or customer data.
 
-## Free deployment option: Netlify
-1. Push this project to a GitHub repository.
-2. Sign in to Netlify and choose **Add new site → Import an existing project**.
-3. Connect GitHub and select this repository.
-4. Build command: `npm run build`
-5. Publish directory: `dist/portfolio/browser`
-6. Deploy. Netlify will provide a public `*.netlify.app` URL.
+## Deploy the Angular frontend to Cloudflare
 
-Alternative: Vercel can also deploy an Angular project by importing the GitHub repository and using the same build command and output directory.
+The static Angular frontend deploys to Cloudflare Workers with static assets. The ASP.NET Core account portal API is not included in this frontend deployment; portal API requests return a clear `503` until the API is hosted.
+
+1. Install dependencies with `npm install`.
+2. Authenticate Wrangler with `npx wrangler login`.
+3. Build and deploy with `npm run deploy:cloudflare`.
+
+The deployment uses `wrangler.jsonc` and publishes `dist/portfolio/browser`. Cloudflare will provide a `*.workers.dev` URL. Hosting the account portal requires a separate deployment of the ASP.NET Core API and its persistent database.
 
 ## Git commands
 ```bash
