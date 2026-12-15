@@ -66,7 +66,7 @@ export class AppComponent implements OnInit {
   readonly portalError = signal('');
   readonly portalMessage = signal('');
   readonly crudRows = signal<CrudRow[]>([]);
-  readonly crudStatuses: CrudStatus[] = ['Planned', 'In progress', 'Done'];
+  readonly crudStatuses: string[] = ['Planned', 'In progress', 'Done'];
   readonly crudTableError = signal('');
   readonly crudTableMessage = signal('');
   readonly editingCrudRowId = signal<string | null>(null);
@@ -466,7 +466,7 @@ export class AppComponent implements OnInit {
       typeof row.owner === 'string' &&
       'status' in row &&
       typeof row.status === 'string' &&
-      this.crudStatuses.some((status) => status === row.status)
+      this.crudStatuses.includes(row.status)
     );
   }
 

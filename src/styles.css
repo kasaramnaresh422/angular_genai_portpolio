@@ -49,7 +49,7 @@ html body{transition:background-color .3s ease,color .3s ease}
 .skill-card:hover,.project-card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
 .site-shell .skill-card,.site-shell .project-card,.site-shell .stat-card,.site-shell .portal-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
 .site-shell .skills-grid .skill-card,.site-shell .about-stats .stat-card{border-radius:14px;background:#fff}
-.site-shell .projects-list .project-card{border-radius:18px;background:#fff}
+.site-shell .projects-list .project-card{border-color:color-mix(in srgb,var(--accent) 12%,var(--line));border-radius:18px;background:linear-gradient(120deg,#fff 65%,color-mix(in srgb,var(--accent) 4%,white));box-shadow:0 8px 24px #263e5c08}
 .site-shell .project-art{border-radius:14px}
 .site-shell .skill-card:hover,.site-shell .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #233c5c12}
 .site-shell .stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #233c5c10}
@@ -134,7 +134,14 @@ html body{transition:background-color .3s ease,color .3s ease}
 @media(max-width:650px){.theme-switcher{margin-left:auto;margin-right:8px}.theme-swatch{width:23px;height:23px}.theme-swatch::after{width:13px;height:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-shell::before,.site-shell .visual-glow,.site-shell .cta-card{animation:none}.site-shell *,.site-shell *::before,.site-shell *::after{scroll-behavior:auto;transition:none!important}}
 .crud-section{background:var(--panel);border-block:1px solid var(--line)}
+.site-shell .hero{background:radial-gradient(ellipse at 82% 45%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 40%);border-radius:0 0 28px 28px}
+.site-shell .portrait-card{border-color:color-mix(in srgb,var(--accent) 24%,white);box-shadow:0 28px 70px color-mix(in srgb,var(--accent) 12%,transparent),0 8px 18px #1a1d2210}
+.site-shell .project-number{color:var(--accent);font-weight:700}
+.site-shell .project-tags span{background:color-mix(in srgb,var(--accent) 4%,white)}
+.site-shell a:focus-visible,.site-shell button:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,white);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.site-shell .portrait-card{transition:transform .35s ease,box-shadow .35s ease}.site-shell .portrait-card:hover{transform:translateY(-5px) rotate(0);box-shadow:0 34px 78px color-mix(in srgb,var(--accent) 18%,transparent),0 10px 24px #1a1d2214}}
 .crud-card{padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 16px 38px #263e5c0d}
+.site-shell .cta-section{background:#fff}
 .crud-form{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;align-items:end;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .crud-form-heading{grid-column:1/-1}
 .crud-form-heading .eyebrow{margin-bottom:5px}
